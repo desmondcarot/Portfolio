@@ -2,30 +2,30 @@
 
 const STORAGE_KEY = "youthquake-demo-v1";
 const people = [
-  { id: "YQ-001", name: "Hannah Lim", age: 17, church: "Wesley Methodist Church KL", gender: "Female", shirt: "M", workshops: "Worship & Creative Arts", devotion: "Grace", team: "Team Radiant", remarks: "No special requirements", emergency: "Sarah Lim · 012-555 0101", checkedIn: true, signature: true, phoneReceived: true, shirtGiven: true, packGiven: true, phoneDescription: "Black smartphone", phoneLocation: "Box A · 01" },
-  { id: "YQ-002", name: "Daniel Tan", age: 16, church: "Trinity Methodist Church PJ", gender: "Male", shirt: "L", workshops: "Leadership in Action", devotion: "Hope", team: "Team Brave", remarks: "Peanut allergy", emergency: "David Tan · 012-555 0102", checkedIn: true, signature: true, phoneReceived: true, shirtGiven: true, packGiven: true, phoneDescription: "Blue smartphone", phoneLocation: "Box A · 02" },
-  { id: "YQ-003", name: "Chloe Lee", age: 18, church: "Wesley Methodist Church Ipoh", gender: "Female", shirt: "S", workshops: "Faith & Everyday Life", devotion: "Joy", team: "Team Radiant", remarks: "Vegetarian meals", emergency: "Michelle Lee · 012-555 0103" },
-  { id: "YQ-004", name: "Joshua Wong", age: 15, church: "Kampung Tunku Methodist Church", gender: "Male", shirt: "M", workshops: "Worship & Creative Arts", devotion: "Faith", team: "Team Wonder", remarks: "No special requirements", emergency: "Peter Wong · 012-555 0104" },
-  { id: "YQ-005", name: "Abigail Ng", age: 17, church: "Trinity Methodist Church PJ", gender: "Female", shirt: "M", workshops: "Leadership in Action", devotion: "Grace", team: "Team Brave", remarks: "No special requirements", emergency: "Anna Ng · 012-555 0105" },
-  { id: "YQ-006", name: "Marcus Chua", age: 16, church: "Wesley Methodist Church Penang", gender: "Male", shirt: "L", workshops: "Faith & Everyday Life", devotion: "Hope", team: "Team Wonder", remarks: "No special requirements", emergency: "James Chua · 012-555 0106" },
-  { id: "YQ-007", name: "Esther Teo", age: 18, church: "Wesley Methodist Church KL", gender: "Female", shirt: "S", workshops: "Leadership in Action", devotion: "Joy", team: "Team Brave", remarks: "Seafood allergy", emergency: "Grace Teo · 012-555 0107" },
-  { id: "YQ-008", name: "Isaac Goh", age: 17, church: "Wesley Methodist Church Ipoh", gender: "Male", shirt: "XL", workshops: "Worship & Creative Arts", devotion: "Faith", team: "Team Radiant", remarks: "No special requirements", emergency: "Rachel Goh · 012-555 0108" }
+  { id: "YQ-001", name: "Alex Carter", age: 17, church: "Church A", gender: "Female", shirt: "M", workshops: "Worship & Creative Arts", devotion: "Grace", team: "Team Radiant", remarks: "No special requirements", emergency: "Jordan Carter · 555-0101", checkedIn: true, signature: true, phoneReceived: true, shirtGiven: true, packGiven: true, phoneDescription: "Sample phone 1", phoneLocation: "Locker A-01" },
+  { id: "YQ-002", name: "Jamie Brooks", age: 16, church: "Church B", gender: "Male", shirt: "L", workshops: "Leadership in Action", devotion: "Hope", team: "Team Brave", remarks: "Peanut allergy", emergency: "Taylor Brooks · 555-0102", checkedIn: true, signature: true, phoneReceived: true, shirtGiven: true, packGiven: true, phoneDescription: "Sample phone 2", phoneLocation: "Locker A-02" },
+  { id: "YQ-003", name: "Morgan Reed", age: 18, church: "Church C", gender: "Female", shirt: "S", workshops: "Faith & Everyday Life", devotion: "Joy", team: "Team Radiant", remarks: "Vegetarian meals", emergency: "Casey Reed · 555-0103" },
+  { id: "YQ-004", name: "Riley Bennett", age: 15, church: "Church D", gender: "Male", shirt: "M", workshops: "Worship & Creative Arts", devotion: "Faith", team: "Team Wonder", remarks: "No special requirements", emergency: "Avery Bennett · 555-0104" },
+  { id: "YQ-005", name: "Harper Hayes", age: 17, church: "Church B", gender: "Female", shirt: "M", workshops: "Leadership in Action", devotion: "Grace", team: "Team Brave", remarks: "No special requirements", emergency: "Quinn Hayes · 555-0105" },
+  { id: "YQ-006", name: "Logan Parker", age: 16, church: "Church E", gender: "Male", shirt: "L", workshops: "Faith & Everyday Life", devotion: "Hope", team: "Team Wonder", remarks: "No special requirements", emergency: "Drew Parker · 555-0106" },
+  { id: "YQ-007", name: "Avery Collins", age: 18, church: "Church A", gender: "Female", shirt: "S", workshops: "Leadership in Action", devotion: "Joy", team: "Team Brave", remarks: "Seafood allergy", emergency: "Robin Collins · 555-0107" },
+  { id: "YQ-008", name: "Elliot Foster", age: 17, church: "Church C", gender: "Male", shirt: "XL", workshops: "Worship & Creative Arts", devotion: "Faith", team: "Team Radiant", remarks: "No special requirements", emergency: "Cameron Foster · 555-0108" }
 ];
 
 const extraNames = [
-  ["Amelia Koh", "Female"], ["Ethan Chan", "Male"], ["Olivia Yeo", "Female"], ["Caleb Ong", "Male"],
-  ["Sophia Chew", "Female"], ["Nathan Low", "Male"], ["Alyssa Pang", "Female"], ["Lucas Foo", "Male"],
-  ["Rachel Lau", "Female"], ["Benjamin Ho", "Male"], ["Jack Coo", "Male"], ["Samuel Tay", "Male"],
-  ["Jasmine Yip", "Female"], ["Aaron Loh", "Male"], ["Natalie Sim", "Female"], ["Matthew Kwan", "Male"],
-  ["Deborah Liew", "Female"], ["Jonathan Chong", "Male"], ["Megan Yap", "Female"], ["Elijah Lim", "Male"],
-  ["Sarah Ng", "Female"], ["Noah Tan", "Male"], ["Grace Lee", "Female"], ["Adam Wong", "Male"],
-  ["Hannah Chia", "Female"], ["Joel Tan", "Male"], ["Rebecca Goh", "Female"], ["Joseph Lee", "Male"],
-  ["Faith Ong", "Female"], ["Timothy Ng", "Male"], ["Abigail Lim", "Female"], ["Evan Teo", "Male"],
-  ["Hannah Chan", "Female"], ["David Cheong", "Male"], ["Ruth Low", "Female"], ["Andrew Yap", "Male"],
-  ["Joanna Foo", "Female"], ["Nicholas Ong", "Male"], ["Charis Tan", "Female"], ["Gabriel Lim", "Male"],
-  ["Bethany Lee", "Female"], ["Ryan Goh", "Male"]
+  ["Casey Morgan", "Female"], ["Noah Mitchell", "Male"], ["Olivia Turner", "Female"], ["Caleb Ward", "Male"],
+  ["Sophia Cooper", "Female"], ["Nathan Gray", "Male"], ["Ella Simmons", "Female"], ["Lucas Powell", "Male"],
+  ["Rachel Hughes", "Female"], ["Benjamin Kelly", "Male"], ["Jack Russell", "Male"], ["Samuel Bryant", "Male"],
+  ["Jasmine Bell", "Female"], ["Aaron Griffin", "Male"], ["Natalie Perry", "Female"], ["Matthew Butler", "Male"],
+  ["Claire Barnes", "Female"], ["Jonathan Ross", "Male"], ["Megan Henderson", "Female"], ["Elijah Coleman", "Male"],
+  ["Sarah Jenkins", "Female"], ["Isaac Patterson", "Male"], ["Grace Alexander", "Female"], ["Adam Simmons", "Male"],
+  ["Hannah Wallace", "Female"], ["Joel Fisher", "Male"], ["Rebecca Ellis", "Female"], ["Joseph Stone", "Male"],
+  ["Faith Murray", "Female"], ["Thomas West", "Male"], ["Abigail Porter", "Female"], ["Evan Spencer", "Male"],
+  ["Emily Warren", "Female"], ["David Franklin", "Male"], ["Ruth Lawson", "Female"], ["Andrew Mason", "Male"],
+  ["Joanna Fletcher", "Female"], ["Nicholas Webb", "Male"], ["Lucy Chapman", "Female"], ["Gabriel Armstrong", "Male"],
+  ["Bethany Wells", "Female"], ["Ryan Kennedy", "Male"]
 ];
-const churches = ["Wesley Methodist Church KL", "Trinity Methodist Church PJ", "Wesley Methodist Church Ipoh", "Kampung Tunku Methodist Church", "Wesley Methodist Church Penang"];
+const churches = ["Church A", "Church B", "Church C", "Church D", "Church E"];
 const workshopOptions = [
   ["Worship & Creative Arts", "Leadership in Action", "Faith & Everyday Life"],
   ["Prayer & Reflection", "Serving Our Community", "Music & Worship"],
@@ -42,7 +42,7 @@ extraNames.forEach(([name, gender], index) => {
     church: churches[index % churches.length], shirt: sizes[index % sizes.length],
     workshops: workshopOptions[0][index % workshopOptions[0].length], devotion: devotionGroups[index % devotionGroups.length],
     team: teamGroups[index % teamGroups.length], remarks: "No special requirements",
-    emergency: `Demo contact · 012-555 ${String(number).padStart(4, "0")}`
+    emergency: `Sample contact · 555-01${String(number).padStart(2, "0")}`
   });
 });
 
@@ -57,23 +57,46 @@ const defaultPeople = () => people.map((person, index) => ({
   ]
 }));
 
+const departments = ["Logistics", "Admin", "Team-building", "Food", "Worship"];
+const defaultStaff = () => [
+  { id: "M-001", name: "Jordan Ellis", category: "Mentor", devotion: "Grace", departments: ["Admin", "Logistics"] },
+  { id: "M-002", name: "Taylor Morgan", category: "Mentor", devotion: "D1", departments: ["Food"] },
+  { id: "M-003", name: "Casey Walker", category: "Mentor", devotion: "", departments: [] },
+  { id: "M-004", name: "Avery Parker", category: "Mentor", devotion: "Hope", departments: ["Worship", "Team-building"] },
+  { id: "S-001", name: "Riley Hughes", category: "Speaker" },
+  { id: "S-002", name: "Cameron Bennett", category: "Speaker" },
+  { id: "O-001", name: "Morgan Fletcher", category: "Observer" },
+  { id: "O-002", name: "Jamie Wallace", category: "Observer" }
+].map(person => ({
+  church: "Church A", shirt: "M", remarks: "No special requirements", emergency: "Sample contact",
+  signature: false, phoneReceived: false, shirtGiven: false, packGiven: false,
+  phoneDescription: "", phoneLocation: "", phoneCollectedAt: "", phoneReturnedAt: "",
+  noPhone: false, shirtPending: false, followUp: false, followUpNote: "", checkedIn: false,
+  ...person
+}));
+
 let participants = defaultPeople();
+let staff = defaultStaff();
 let activity = [];
 let selectedId = null;
 let toastTimer;
 let editingField = null;
 const $ = id => document.getElementById(id);
+const allPeople = () => [...participants, ...staff];
+const findPerson = id => allPeople().find(person => person.id === id);
+const categoryOf = person => person.category || "Participant";
 const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[char]);
 const initials = name => name.split(" ").map(part => part[0]).slice(0, 2).join("").toUpperCase();
 const needsAttention = person => person.shirtPending || person.followUp;
 const status = person => `<span class="status ${person.checkedIn ? "checked" : "pending"}">${person.checkedIn ? "Checked in" : "Yet to arrive"}</span>${needsAttention(person) ? ' <span class="status attention">Needs attention</span>' : ""}`;
-const personCell = person => `<div class="person-cell"><span class="avatar">${escapeHtml(initials(person.name))}</span><span><strong>${escapeHtml(person.name)}</strong><small>${escapeHtml(person.id)}</small></span></div>`;
-const ready = person => person.signature && person.packGiven &&
-  (person.noPhone || (person.phoneReceived && person.phoneDescription.trim() && person.phoneLocation.trim())) &&
+const personCell = person => `<div class="person-cell"><span class="avatar">${escapeHtml(initials(person.name))}</span><span><strong>${escapeHtml(person.name)}</strong><small>${escapeHtml(person.id)} · ${escapeHtml(categoryOf(person))}</small></span></div>`;
+const ready = person => person.packGiven &&
+  (categoryOf(person) !== "Participant" || person.noPhone ||
+    (person.phoneReceived && person.phoneDescription.trim() && person.phoneLocation.trim())) &&
   (person.shirtGiven || person.shirtPending);
-const formatTime = value => value ? new Date(value).toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" }) : "Not recorded";
+const formatTime = value => value ? new Date(value).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" }) : "Not recorded";
 
 function notify(message) {
   const toast = $("toast");
@@ -108,16 +131,26 @@ function load() {
           person.workshops.every(choice => typeof choice === "string" && choice.trim()))
       )) throw new Error("Invalid demo data");
       const defaults = defaultPeople();
-      const needsMigration = Array.isArray(stored) || parsed.length !== people.length || parsed.some(person => typeof person.workshops === "string" || person.noPhone === undefined);
+      const staffDefaults = defaultStaff();
+      const savedStaff = Array.isArray(stored) ? undefined : stored.staff;
+      if (savedStaff !== undefined && (!Array.isArray(savedStaff) || savedStaff.length !== staffDefaults.length || savedStaff.some((person, index) =>
+        !person || person.id !== staffDefaults[index].id || person.category !== staffDefaults[index].category ||
+        !["signature", "phoneReceived", "shirtGiven", "packGiven", "checkedIn", "noPhone", "shirtPending", "followUp"].every(key => typeof person[key] === "boolean") ||
+        !["phoneDescription", "phoneLocation", "phoneCollectedAt", "phoneReturnedAt", "followUpNote"].every(key => typeof person[key] === "string") ||
+        person.category === "Mentor" && (typeof person.devotion !== "string" || !Array.isArray(person.departments) || person.departments.some(department => !departments.includes(department)))
+      ))) throw new Error("Invalid mentor or guest data");
+      const needsMigration = Array.isArray(stored) || savedStaff === undefined || parsed.length !== people.length || parsed.some(person => typeof person.workshops === "string" || person.noPhone === undefined);
       participants = [
         ...parsed.map((person, index) => ({
           noPhone: false, shirtPending: false, followUp: false, followUpNote: "", phoneCollectedAt: "", phoneReturnedAt: "",
           ...person,
+          name: defaults[index].name, church: defaults[index].church, emergency: defaults[index].emergency,
           workshops: typeof person.workshops === "string"
             ? [person.workshops, ...defaults[index].workshops.slice(1)] : person.workshops
         })),
         ...defaults.slice(parsed.length)
       ];
+      staff = savedStaff ? savedStaff.map((person, index) => ({ ...person, name: staffDefaults[index].name, church: staffDefaults[index].church, emergency: staffDefaults[index].emergency })) : staffDefaults;
       if (needsMigration) save();
     }
   } catch (error) {
@@ -129,7 +162,7 @@ function load() {
 function save(entries = []) {
   try {
     const updatedActivity = [...entries, ...activity].slice(0, 500);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ participants, activity: updatedActivity }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ participants, staff, activity: updatedActivity }));
     activity = updatedActivity;
     return true;
   } catch (error) {
@@ -147,13 +180,13 @@ function renderActivity() {
   const search = $("activity-search").value.trim().toLowerCase();
   const filter = $("activity-filter").value;
   const rows = activity.filter(entry => {
-    const person = participants.find(item => item.id === entry.personId);
+    const person = findPerson(entry.personId);
     return (filter === "all" || entry.type === filter) &&
       `${person ? person.name : ""} ${entry.personId} ${entry.description}`.toLowerCase().includes(search);
   });
   $("activity-count").textContent = `${rows.length} shown`;
   $("activity-table").innerHTML = rows.length ? rows.map(entry => {
-    const person = participants.find(item => item.id === entry.personId);
+    const person = findPerson(entry.personId);
     return `<tr><td>${escapeHtml(formatTime(entry.timestamp))}</td><td>${person ? personCell(person) : entry.personId ? escapeHtml(entry.personId) : "Workspace"}</td><td>${escapeHtml(entry.description)}</td><td>${person ? `<button class="row-action open-person" data-id="${escapeHtml(person.id)}" aria-label="Open ${escapeHtml(person.name)} at check-in"><i class="bi bi-arrow-up-right"></i></button>` : ""}</td></tr>`;
   }).join("") : '<tr><td colspan="4" class="empty-state">No activity to show. Actions made before this log was added are not available.</td></tr>';
 }
@@ -161,7 +194,7 @@ function renderActivity() {
 function renderDashboard() {
   const total = participants.length;
   const checked = participants.filter(person => person.checkedIn).length;
-  const phones = participants.filter(person => person.phoneReceived && !person.phoneReturnedAt).length;
+  const phones = allPeople().filter(person => person.phoneReceived && !person.phoneReturnedAt).length;
   const percentage = total ? Math.round(checked / total * 100) : 0;
   $("stat-total").textContent = total;
   $("stat-checked").textContent = checked;
@@ -178,16 +211,29 @@ function matches(person, search) {
 }
 
 function renderDeskList() {
-  const filtered = participants.filter(person => matches(person, $("desk-search").value));
+  const category = $("desk-category").value;
+  const filtered = allPeople().filter(person => matches(person, $("desk-search").value) && (category === "all" || categoryOf(person) === category));
   $("desk-count").textContent = `${filtered.length} people`;
-  $("desk-results").innerHTML = filtered.length ? filtered.map(person => `<button type="button" class="desk-person ${person.id === selectedId ? "selected" : ""}" data-id="${escapeHtml(person.id)}" aria-pressed="${person.id === selectedId}">${personCell(person)}<i class="bi bi-chevron-right"></i></button>`).join("") : '<div class="empty-state">No participants found. Try another search.</div>';
+  $("desk-results").innerHTML = filtered.length ? filtered.map(person => `<button type="button" class="desk-person ${person.id === selectedId ? "selected" : ""}" data-id="${escapeHtml(person.id)}" aria-pressed="${person.id === selectedId}">${personCell(person)}<i class="bi bi-chevron-right"></i></button>`).join("") : '<div class="empty-state">No records found. Try another search.</div>';
+}
+
+function matchesStatus(person, filter) {
+  return filter === "all" || (filter === "checked" ? person.checkedIn : filter === "attention" ? needsAttention(person) : !person.checkedIn);
 }
 
 function renderDirectory() {
   const filter = $("status-filter").value;
-  const filtered = participants.filter(person => matches(person, $("participant-search").value) && (filter === "all" || (filter === "checked" ? person.checkedIn : filter === "attention" ? needsAttention(person) : !person.checkedIn)));
+  const filtered = participants.filter(person => matches(person, $("participant-search").value) && matchesStatus(person, filter));
   $("participant-count").textContent = filtered.length;
   $("participants-table").innerHTML = filtered.length ? filtered.map(person => `<tr><td>${personCell(person)}</td><td>${escapeHtml(person.church)}</td><td>${escapeHtml(person.shirt)}</td><td>${escapeHtml(person.devotion)}</td><td>${status(person)}</td><td><button class="row-action open-person" data-id="${escapeHtml(person.id)}" aria-label="Open ${escapeHtml(person.name)} at check-in"><i class="bi bi-arrow-up-right"></i></button></td></tr>`).join("") : '<tr><td colspan="6" class="empty-state">No participants match your search.</td></tr>';
+}
+
+function renderStaff() {
+  const category = $("staff-category").value;
+  const filtered = staff.filter(person => matches(person, $("staff-search").value) &&
+    (category === "all" || person.category === category) && matchesStatus(person, $("staff-status").value));
+  $("staff-count").textContent = filtered.length;
+  $("staff-table").innerHTML = filtered.length ? filtered.map(person => `<tr><td>${personCell(person)}</td><td>${escapeHtml(person.category)}</td><td>${person.category === "Mentor" ? escapeHtml(person.devotion || "Unassigned") : "—"}</td><td>${person.category === "Mentor" ? escapeHtml(person.departments.join(", ") || "Unassigned") : "—"}</td><td>${status(person)}</td><td><button class="row-action open-person" data-id="${escapeHtml(person.id)}" aria-label="Open ${escapeHtml(person.name)} at check-in"><i class="bi bi-arrow-up-right"></i></button></td></tr>`).join("") : '<tr><td colspan="6" class="empty-state">No records match your search.</td></tr>';
 }
 
 function renderGroups() {
@@ -205,11 +251,13 @@ function renderGroups() {
     $(summary).textContent = `${groups.size} groups · ${participants.length} participants`;
     container.innerHTML = Array.from(groups, ([name, members]) => {
       const checked = members.filter(person => person.checkedIn).length;
+      const mentors = key === "devotion" ? staff.filter(person => person.category === "Mentor" && person.devotion === name) : [];
       return `<details class="panel group-card" data-group="${escapeHtml(name)}" ${openGroups.has(name) ? "open" : ""}>
         <summary><span class="group-icon ${key === "devotion" ? "purple" : "blue"}"><i class="bi ${key === "devotion" ? "bi-book" : "bi-people"}"></i></span>
-          <span class="group-name"><strong>${escapeHtml(name)}</strong><small>${members.length} participants · ${checked} checked in</small></span><i class="bi bi-chevron-down group-chevron"></i></summary>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th>PARTICIPANT</th><th>CHURCH</th><th>STATUS</th><th></th></tr></thead><tbody>
+          <span class="group-name"><strong>${escapeHtml(name)}</strong><small>${members.length} participants · ${checked} checked in${key === "devotion" ? ` · ${mentors.length} mentors` : ""}</small></span><i class="bi bi-chevron-down group-chevron"></i></summary>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>${key === "devotion" ? "PERSON" : "PARTICIPANT"}</th><th>CHURCH</th><th>STATUS</th><th></th></tr></thead><tbody>
           ${members.map(person => `<tr><td>${personCell(person)}</td><td>${escapeHtml(person.church)}</td><td>${status(person)}</td><td><button class="row-action open-person" data-id="${escapeHtml(person.id)}" aria-label="Open ${escapeHtml(person.name)} at check-in"><i class="bi bi-arrow-up-right"></i></button></td></tr>`).join("")}
+          ${mentors.map(person => `<tr><td>${personCell(person)}</td><td>${escapeHtml(person.church)}</td><td>${status(person)}</td><td><button class="row-action open-person" data-id="${escapeHtml(person.id)}" aria-label="Open ${escapeHtml(person.name)} at check-in"><i class="bi bi-arrow-up-right"></i></button></td></tr>`).join("")}
         </tbody></table></div></details>`;
     }).join("");
   });
@@ -232,7 +280,7 @@ function renderWorkshops() {
 function renderPhones() {
   const search = $("phone-search").value.trim().toLowerCase();
   const filter = $("phone-filter").value;
-  const filtered = participants.filter(person => person.phoneReceived &&
+  const filtered = allPeople().filter(person => person.phoneReceived &&
     `${person.name} ${person.id} ${person.church} ${person.phoneLocation}`.toLowerCase().includes(search) &&
     (filter === "all" || (filter === "returned" ? !!person.phoneReturnedAt : !person.phoneReturnedAt)));
   $("phone-count").textContent = `${filtered.length} shown`;
@@ -244,43 +292,49 @@ function infoItem(label, value) {
 }
 
 function renderDetail() {
-  const person = participants.find(item => item.id === selectedId);
+  const person = findPerson(selectedId);
   if (!person) {
-    $("detail-panel").innerHTML = '<div class="empty-detail"><div><i class="bi bi-person-vcard"></i><h2>Let’s find someone</h2><p>Select a participant on the left to see their details.</p></div></div>';
+    $("detail-panel").innerHTML = '<div class="empty-detail"><div><i class="bi bi-person-vcard"></i><h2>Select a person</h2><p>Choose a record from the list to view its details.</p></div></div>';
     return;
   }
   const checkbox = (key, label, disabled = false) => `<label class="check-row"><input type="checkbox" data-field="${key}" ${person[key] ? "checked" : ""} ${disabled ? "disabled" : ""}> <span>${label}</span></label>`;
+  const mentor = person.category === "Mentor";
+  const groupOptions = [...new Set(participants.map(item => item.devotion))].sort();
   $("detail-panel").innerHTML = `
-    <div class="detail-heading"><span class="avatar">${escapeHtml(initials(person.name))}</span><div><h2>${escapeHtml(person.name)}</h2><p>${escapeHtml(person.id)} · ${escapeHtml(person.church)}</p></div>${status(person)}</div>
-    <div class="detail-section"><h3>Participant details</h3><div class="info-grid">
-      ${infoItem("Age", person.age)}${infoItem("Gender", person.gender)}${infoItem("Shirt size", person.shirt)}
-      ${infoItem("Devotion group", person.devotion)}${infoItem("Team building group", person.team)}
+    <div class="detail-heading"><span class="avatar">${escapeHtml(initials(person.name))}</span><div><h2>${escapeHtml(person.name)}</h2><p>${escapeHtml(person.id)} · ${escapeHtml(categoryOf(person))} · ${escapeHtml(person.church)}</p></div>${status(person)}</div>
+    <div class="detail-section"><h3>Details</h3><div class="info-grid">
+      ${person.category ? "" : `${infoItem("Age", person.age)}${infoItem("Gender", person.gender)}`}${infoItem("Shirt size", person.shirt)}
+      ${person.category ? "" : `${infoItem("Devotion group", person.devotion)}${infoItem("Team building group", person.team)}`}
       ${infoItem("Emergency contact", person.emergency)}
     </div><div class="remarks"><strong>Remarks & requirements</strong>${escapeHtml(person.remarks)}</div></div>
-    <div class="detail-section"><h3>Workshop choices</h3><div class="info-grid">
+    ${mentor ? `<div class="detail-section"><h3>Mentor assignments</h3><div class="assignment-fields">
+      <label class="field-label" for="mentor-devotion">DEVOTION GROUP</label><select class="filter-select" id="mentor-devotion" data-assignment="devotion"><option value="">Unassigned</option>${groupOptions.map(group => `<option value="${escapeHtml(group)}" ${person.devotion === group ? "selected" : ""}>${escapeHtml(group)}</option>`).join("")}</select>
+      <fieldset><legend class="field-label">DEPARTMENTS</legend><div class="department-options">${departments.map(department => `<label><input type="checkbox" data-assignment="department" value="${escapeHtml(department)}" ${person.departments.includes(department) ? "checked" : ""}>${escapeHtml(department)}</label>`).join("")}</div></fieldset>
+    </div></div>` : ""}
+    ${person.category ? "" : `<div class="detail-section"><h3>Workshop choices</h3><div class="info-grid">
       ${person.workshops.map((choice, index) => infoItem(`Day ${index + 1}`, choice)).join("")}
-    </div></div>
+    </div></div>`}
     <div class="detail-section"><h3>Arrival checklist</h3><div class="checklist">
-      ${checkbox("signature", "Participant has signed the registration sheet")}
-      ${checkbox("phoneReceived", "Phone received for safekeeping", !!person.phoneReturnedAt)}
-      ${checkbox("noPhone", "Participant has no phone", !!person.phoneReturnedAt)}
+      ${!person.category || person.phoneReceived ? checkbox("phoneReceived", `Phone received for safekeeping${person.category ? " (previously recorded)" : ""}`, !!person.phoneReturnedAt) : ""}
+      ${person.category ? "" : checkbox("noPhone", "No phone to collect", !!person.phoneReturnedAt)}
       ${checkbox("shirtGiven", "Camp shirt given")}
       ${checkbox("shirtPending", "Shirt unavailable — follow up")}
       ${checkbox("packGiven", "Camp information pack given")}
       ${checkbox("followUp", "Other staff follow-up needed")}
-    </div><div class="phone-fields">
+    </div>${!person.category || person.phoneReceived ? `<div class="phone-fields">
       <label class="field-label">PHONE DESCRIPTION<input type="text" data-field="phoneDescription" value="${escapeHtml(person.phoneDescription)}" placeholder="e.g. Black smartphone" ${person.phoneReceived && !person.phoneReturnedAt ? "" : "disabled"}></label>
       <label class="field-label">STORAGE LOCATION<input type="text" data-field="phoneLocation" value="${escapeHtml(person.phoneLocation)}" placeholder="e.g. Box A · 03" ${person.phoneReceived && !person.phoneReturnedAt ? "" : "disabled"}></label>
-    </div>${person.phoneReturnedAt ? '<p class="checkin-note">Phone returned. Undo the return in Phone returns before changing its custody details.</p>' : ""}
+    </div>${person.phoneReturnedAt ? '<p class="checkin-note">Phone returned. Undo the return in Phone returns before changing its custody details.</p>' : ""}` : ""}
     <div class="phone-fields"><label class="field-label">FOLLOW-UP DETAILS<input type="text" data-field="followUpNote" value="${escapeHtml(person.followUpNote)}" placeholder="What does staff need to follow up?" ${person.followUp ? "" : "disabled"}></label></div>
-    <p class="checkin-note">Signature and information pack are required. Record a phone or select no phone, and give the shirt or flag it for follow-up. This demo does not capture a signature.</p>
-    <div class="detail-actions"><button type="button" class="${person.checkedIn ? "btn-secondary-custom" : "btn-primary-custom"}" id="complete-checkin" ${!person.checkedIn && !ready(person) ? "disabled" : ""}>${person.checkedIn ? '<i class="bi bi-arrow-counterclockwise"></i> Undo check-in' : '<i class="bi bi-check2"></i> Complete check-in'}</button><small id="checkin-hint">${person.checkedIn ? "This participant is checked in." : ready(person) ? "Everything is ready." : "Complete all items to continue."}</small></div></div>`;
+    <p class="checkin-note">The information pack is required. ${person.category ? "Phone collection is not part of this check-in." : "Record a phone or select no phone."} Give the shirt or flag it for follow-up.</p>
+    <div class="detail-actions"><button type="button" class="${person.checkedIn ? "btn-secondary-custom" : "btn-primary-custom"}" id="complete-checkin" ${!person.checkedIn && !ready(person) ? "disabled" : ""}>${person.checkedIn ? '<i class="bi bi-arrow-counterclockwise"></i> Undo check-in' : '<i class="bi bi-check2"></i> Complete check-in'}</button><small id="checkin-hint">${person.checkedIn ? "This person is checked in." : ready(person) ? "Everything is ready." : "Complete all items to continue."}</small></div></div>`;
 }
 
 function renderAll() {
   renderDashboard();
   renderDeskList();
   renderDirectory();
+  renderStaff();
   renderDetail();
   renderGroups();
   renderWorkshops();
@@ -289,7 +343,7 @@ function renderAll() {
 }
 
 function showPage() {
-  const pages = ["dashboard", "check-in", "participants", "devotion-groups", "team-groups", "workshops", "phone-returns", "activity", "reports"];
+  const pages = ["dashboard", "check-in", "participants", "staff", "devotion-groups", "team-groups", "workshops", "phone-returns", "activity", "reports"];
   const current = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "dashboard";
   document.querySelectorAll(".page").forEach(page => { page.hidden = page.id !== current; });
   document.querySelectorAll("[data-page]").forEach(link => {
@@ -298,12 +352,13 @@ function showPage() {
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  $("breadcrumb").textContent = { dashboard: "Overview", "check-in": "Check-in desk", participants: "Participants", "devotion-groups": "Devotion groups", "team-groups": "Team-building groups", workshops: "Workshops", "phone-returns": "Phone returns", activity: "Activity log", reports: "Reports" }[current];
+  $("breadcrumb").textContent = { dashboard: "Overview", "check-in": "Check-in desk", participants: "Participants", staff: "Mentors & guests", "devotion-groups": "Devotion groups", "team-groups": "Team-building groups", workshops: "Workshops", "phone-returns": "Phone returns", activity: "Activity log", reports: "Reports" }[current];
 }
 
 function openPerson(id) {
   selectedId = id;
   $("desk-search").value = "";
+  $("desk-category").value = "all";
   renderDeskList();
   renderDetail();
   location.hash = "check-in";
@@ -340,7 +395,7 @@ document.addEventListener("click", event => {
   }
   const phoneButton = event.target.closest(".phone-action");
   if (phoneButton) {
-    const person = participants.find(item => item.id === phoneButton.dataset.id);
+    const person = findPerson(phoneButton.dataset.id);
     if (!person || !person.phoneReceived) return;
     if (!person.phoneReturnedAt && (!person.phoneDescription.trim() || !person.phoneLocation.trim())) {
       notify("Record the phone description and storage location at check-in before returning it.");
@@ -353,7 +408,7 @@ document.addEventListener("click", event => {
     if (saved) notify(person.phoneReturnedAt ? `Phone return recorded for ${person.name}.` : `Phone return undone for ${person.name}.`);
   }
   if (event.target.closest("#complete-checkin")) {
-    const person = participants.find(item => item.id === selectedId);
+    const person = findPerson(selectedId);
     if (!person || (!person.checkedIn && !ready(person))) return;
     person.checkedIn = !person.checkedIn;
     const saved = save([activityEntry("check-in", person, person.checkedIn ? "Check-in completed" : "Check-in undone")]);
@@ -366,10 +421,30 @@ $("detail-panel").addEventListener("focusin", event => {
   if (event.target.type === "text") editingField = { field: event.target.dataset.field, personId: selectedId, logged: false };
 });
 
+$("detail-panel").addEventListener("change", event => {
+  const field = event.target.dataset.assignment;
+  if (!field) return;
+  const person = findPerson(selectedId);
+  if (!person || person.category !== "Mentor") return;
+  if (field === "devotion") {
+    const validGroups = participants.map(item => item.devotion);
+    if (event.target.value && !validGroups.includes(event.target.value)) return;
+    person.devotion = event.target.value;
+  } else if (field === "department" && departments.includes(event.target.value)) {
+    person.departments = departments.filter(department =>
+      department === event.target.value ? event.target.checked : person.departments.includes(department));
+  } else return;
+  const saved = save([activityEntry("checklist", person, field === "devotion" ? "Devotion group assignment changed" : "Department assignments changed")]);
+  renderStaff();
+  renderGroups();
+  renderActivity();
+  if (saved) notify("Mentor assignments saved.");
+});
+
 $("detail-panel").addEventListener("input", event => {
   const field = event.target.dataset.field;
-  const person = participants.find(item => item.id === selectedId);
-  if (!person || !["signature", "phoneReceived", "noPhone", "shirtGiven", "shirtPending", "packGiven", "followUp", "followUpNote", "phoneDescription", "phoneLocation"].includes(field)) return;
+  const person = findPerson(selectedId);
+  if (!person || !["phoneReceived", "noPhone", "shirtGiven", "shirtPending", "packGiven", "followUp", "followUpNote", "phoneDescription", "phoneLocation"].includes(field)) return;
   const wasCheckedIn = person.checkedIn;
   const before = { ...person };
   person[field] = event.target.type === "checkbox" ? event.target.checked : event.target.value;
@@ -385,7 +460,6 @@ $("detail-panel").addEventListener("input", event => {
   if (field === "shirtPending" && person.shirtPending) person.shirtGiven = false;
   if (!ready(person)) person.checkedIn = false;
   const labels = {
-    signature: ["Signature confirmation removed", "Signature confirmed"],
     phoneReceived: ["Phone collection removed", "Phone collection recorded"],
     noPhone: ["No-phone status removed", "Participant marked as having no phone"],
     shirtGiven: ["Shirt given confirmation removed", "Shirt given"],
@@ -407,6 +481,7 @@ $("detail-panel").addEventListener("input", event => {
   if (saved && editingField && event.target.type !== "checkbox") editingField.logged = true;
   renderDashboard();
   renderDirectory();
+  renderStaff();
   renderGroups();
   renderWorkshops();
   renderPhones();
@@ -430,8 +505,12 @@ $("detail-panel").addEventListener("input", event => {
 });
 
 $("desk-search").addEventListener("input", renderDeskList);
+$("desk-category").addEventListener("change", renderDeskList);
 $("participant-search").addEventListener("input", renderDirectory);
 $("status-filter").addEventListener("change", renderDirectory);
+$("staff-search").addEventListener("input", renderStaff);
+$("staff-category").addEventListener("change", renderStaff);
+$("staff-status").addEventListener("change", renderStaff);
 $("workshop-day").addEventListener("change", renderWorkshops);
 $("phone-search").addEventListener("input", renderPhones);
 $("phone-filter").addEventListener("change", renderPhones);
@@ -440,20 +519,48 @@ $("activity-filter").addEventListener("change", renderActivity);
 $("reset-demo").addEventListener("click", () => {
   if (!confirm("Reset all demo check-in changes to the original sample data?")) return;
   participants = defaultPeople();
+  staff = defaultStaff();
   selectedId = null;
   const saved = save([activityEntry("workspace", null, "Demo data reset")]);
   renderAll();
   if (saved) notify("Demo data has been reset.");
 });
 $("export-participants").addEventListener("click", () => downloadCsv("youthquake-participants.csv",
-  ["ID", "Name", "Age", "Church", "Gender", "Shirt size", "Workshop day 1", "Workshop day 2", "Workshop day 3", "Devotion group", "Team building group", "Remarks", "Emergency contact", "Status", "Needs attention", "Signature confirmed", "Phone received", "No phone", "Shirt given", "Shirt pending", "Pack given", "Follow-up needed", "Follow-up details"],
-  participants.map(p => [p.id, p.name, p.age, p.church, p.gender, p.shirt, ...p.workshops, p.devotion, p.team, p.remarks, p.emergency, p.checkedIn ? "Checked in" : "Yet to arrive", needsAttention(p) ? "Yes" : "No", p.signature ? "Yes" : "No", p.phoneReceived ? "Yes" : "No", p.noPhone ? "Yes" : "No", p.shirtGiven ? "Yes" : "No", p.shirtPending ? "Yes" : "No", p.packGiven ? "Yes" : "No", p.followUp ? "Yes" : "No", p.followUpNote])));
+  ["ID", "Name", "Age", "Church", "Gender", "Shirt size", "Workshop day 1", "Workshop day 2", "Workshop day 3", "Devotion group", "Team building group", "Remarks", "Emergency contact", "Status", "Needs attention", "Phone received", "No phone", "Shirt given", "Shirt pending", "Pack given", "Follow-up needed", "Follow-up details"],
+  participants.map(p => [p.id, p.name, p.age, p.church, p.gender, p.shirt, ...p.workshops, p.devotion, p.team, p.remarks, p.emergency, p.checkedIn ? "Checked in" : "Yet to arrive", needsAttention(p) ? "Yes" : "No", p.phoneReceived ? "Yes" : "No", p.noPhone ? "Yes" : "No", p.shirtGiven ? "Yes" : "No", p.shirtPending ? "Yes" : "No", p.packGiven ? "Yes" : "No", p.followUp ? "Yes" : "No", p.followUpNote])));
 $("export-phones").addEventListener("click", () => downloadCsv("youthquake-phone-custody.csv",
-  ["ID", "Name", "Phone description", "Storage location", "Collected at", "Phone status", "Returned at", "Check-in status"],
-  participants.filter(p => p.phoneReceived).map(p => [p.id, p.name, p.phoneDescription, p.phoneLocation, p.phoneCollectedAt || "Not recorded", p.phoneReturnedAt ? "Returned" : "In custody", p.phoneReturnedAt, p.checkedIn ? "Checked in" : "Yet to arrive"])));
+  ["ID", "Name", "Phone description", "Storage location", "Collected at", "Phone status", "Returned at", "Check-in status", "Category"],
+  allPeople().filter(p => p.phoneReceived).map(p => [p.id, p.name, p.phoneDescription, p.phoneLocation, p.phoneCollectedAt || "Not recorded", p.phoneReturnedAt ? "Returned" : "In custody", p.phoneReturnedAt, p.checkedIn ? "Checked in" : "Yet to arrive", categoryOf(p)])));
+$("export-mentors").addEventListener("click", () => downloadCsv("youthquake-mentors.csv",
+  ["ID", "Name", "Church", "Devotion group", "Departments", "Status", "Needs attention"],
+  staff.filter(p => p.category === "Mentor").map(p => [p.id, p.name, p.church, p.devotion || "Unassigned", p.departments.join(", ") || "Unassigned", p.checkedIn ? "Checked in" : "Yet to arrive", needsAttention(p) ? "Yes" : "No"])));
+$("export-guests").addEventListener("click", () => downloadCsv("youthquake-guests.csv",
+  ["ID", "Name", "Category", "Church", "Status", "Needs attention"],
+  staff.filter(p => p.category !== "Mentor").map(p => [p.id, p.name, p.category, p.church, p.checkedIn ? "Checked in" : "Yet to arrive", needsAttention(p) ? "Yes" : "No"])));
 window.addEventListener("hashchange", showPage);
 
-$("today").textContent = new Intl.DateTimeFormat("en-MY", { day: "numeric", month: "short", year: "numeric" }).format(new Date());
+$("login-form").addEventListener("submit", event => {
+  event.preventDefault();
+  if ($("login-username").value.trim() !== "demo" || $("login-password").value !== "demo") {
+    $("login-error").hidden = false;
+    return;
+  }
+  $("login-error").hidden = true;
+  $("login-password").value = "";
+  $("login-page").hidden = true;
+  $("app-shell").hidden = false;
+  $("workspace").focus();
+});
+
+$("sign-out").addEventListener("click", () => {
+  $("app-shell").hidden = true;
+  $("login-page").hidden = false;
+  $("login-form").reset();
+  $("login-error").hidden = true;
+  $("login-username").focus();
+});
+
+$("today").textContent = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short", year: "numeric" }).format(new Date());
 load();
 renderAll();
 showPage();

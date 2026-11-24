@@ -573,6 +573,12 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   box-shadow: 4px 4px 0 var(--powder-blue);
 }
 .field :user-invalid { border-color: #b42318; }
+.workshop-grid { grid-template-columns: 1fr; }
+.workshop-field { min-width: 0; }
+.workshop-capacity { margin-top: 8px; color: var(--muted); font-size: 11px; font-weight: 600; }
+.workshop-capacity[hidden] { display: none; }
+.capacity-track { height: 7px; display: block; overflow: hidden; margin-top: 5px; border: 1px solid var(--ink); border-radius: 2px; background: var(--paper); }
+.capacity-track > span { height: 100%; display: block; background: var(--navy); }
 .field-help { margin: 11px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
 .field-help span { width: 7px; height: 7px; display: inline-block; margin: 0 5px 1px 0; border: 1px solid var(--ink); border-radius: 50%; background: var(--coral); }
 .step-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

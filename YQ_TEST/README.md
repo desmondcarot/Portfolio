@@ -2,7 +2,7 @@
 
 Open `index.html` in a browser to explore the prototype. Bootstrap, Bootstrap Icons and fonts are loaded from CDNs; an internet connection is needed for those assets.
 
-Open `registration/index.html` for a separate, responsive participant-registration preview. It is a visual-only demo: the form starts with fictional sample participant, workshop and emergency-contact details, but does not save or send submissions. Workshop options are placeholders, and the payment step uses fictional account details and a non-scannable QR. Selecting a receipt file stays local; it is never uploaded. Use sample details only.
+Open `registration/index.html` for a separate, responsive participant-registration preview. It is a visual-only demo: the form starts with fictional sample participant, workshop and emergency-contact details, but does not save or send submissions. Workshop options and displayed capacity percentages are fictional, not live availability, and the payment step uses fictional account details and a non-scannable QR. Selecting a receipt file stays local; it is never uploaded. Use sample details only.
 
 The mock sign-in uses `demo` as both username and password. Sign-out returns to the sign-in screen without deleting workspace data; reloading also returns to sign-in. This is a visual demo only, not authentication or access control. Do not enter real credentials.
 

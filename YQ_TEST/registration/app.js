@@ -17,6 +17,7 @@ const tngInstructions = document.getElementById("tng-instructions");
 const paymentReference = document.getElementById("payment-reference");
 const paymentProof = document.getElementById("payment-proof");
 const paymentUploadStatus = document.getElementById("payment-upload-status");
+const workshopFields = Array.from(form.querySelectorAll(".workshop-field"));
 let currentStep = 0;
 
 paymentReference.textContent = `YQ-DEMO-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -54,6 +55,16 @@ function renderPaymentInstructions() {
   paymentUploadStatus.textContent = "";
 }
 
+function renderWorkshopCapacity(field) {
+  const select = field.querySelector("select");
+  const capacity = select.selectedOptions[0].dataset.capacity;
+  const display = field.querySelector(".workshop-capacity");
+
+  display.hidden = capacity === undefined;
+  field.querySelector('[aria-live="polite"]').textContent = capacity === undefined ? "" : `Workshop capacity: ${capacity}% filled (demo)`;
+  field.querySelector(".capacity-track span").style.width = capacity === undefined ? "0%" : `${capacity}%`;
+}
+
 function validateCurrentStep() {
   const controls = sections[currentStep].querySelectorAll("input, select, textarea");
   const invalidControl = Array.from(controls).find(control => !control.checkValidity());
@@ -80,6 +91,10 @@ function advanceStep() {
 
 renderStep();
 renderPaymentInstructions();
+workshopFields.forEach(field => {
+  renderWorkshopCapacity(field);
+  field.querySelector("select").addEventListener("change", () => renderWorkshopCapacity(field));
+});
 
 continueButton.addEventListener("click", advanceStep);
 backButton.addEventListener("click", () => goToStep(currentStep - 1));

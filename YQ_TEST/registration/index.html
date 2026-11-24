@@ -107,33 +107,42 @@
 
         <fieldset class="form-section" hidden>
           <legend><span class="section-number">02</span><span><strong>Workshop picks</strong><small>Choose one for each day</small></span></legend>
-          <div class="field-grid">
-            <label class="field" for="workshop-day-1">Day 1 <span aria-hidden="true">*</span>
-              <select id="workshop-day-1" name="workshopDay1" required>
-                <option value="" disabled>Choose a workshop</option>
-                <option selected>Worship &amp; Creative Arts</option>
-                <option>Leadership in Action</option>
-                <option>Faith &amp; Everyday Life</option>
-              </select>
-            </label>
-            <label class="field" for="workshop-day-2">Day 2 <span aria-hidden="true">*</span>
-              <select id="workshop-day-2" name="workshopDay2" required>
-                <option value="" disabled>Choose a workshop</option>
-                <option>Prayer &amp; Reflection</option>
-                <option selected>Serving Our Community</option>
-                <option>Music &amp; Worship</option>
-              </select>
-            </label>
-            <label class="field field-wide" for="workshop-day-3">Day 3 <span aria-hidden="true">*</span>
-              <select id="workshop-day-3" name="workshopDay3" required>
-                <option value="" disabled>Choose a workshop</option>
-                <option>Living Your Faith</option>
-                <option selected>Building Friendships</option>
-                <option>Creative Storytelling</option>
-              </select>
-            </label>
+          <div class="field-grid workshop-grid">
+            <div class="workshop-field">
+              <label class="field" for="workshop-day-1">Day 1 <span aria-hidden="true">*</span>
+                <select id="workshop-day-1" name="workshopDay1" aria-describedby="capacity-day-1" required>
+                  <option value="" disabled>Choose a workshop</option>
+                  <option data-capacity="65" selected>Worship &amp; Creative Arts</option>
+                  <option data-capacity="80">Leadership in Action</option>
+                  <option data-capacity="45">Faith &amp; Everyday Life</option>
+                </select>
+              </label>
+              <div class="workshop-capacity"><span id="capacity-day-1" aria-live="polite"></span><span class="capacity-track" aria-hidden="true"><span></span></span></div>
+            </div>
+            <div class="workshop-field">
+              <label class="field" for="workshop-day-2">Day 2 <span aria-hidden="true">*</span>
+                <select id="workshop-day-2" name="workshopDay2" aria-describedby="capacity-day-2" required>
+                  <option value="" disabled>Choose a workshop</option>
+                  <option data-capacity="35">Prayer &amp; Reflection</option>
+                  <option data-capacity="70" selected>Serving Our Community</option>
+                  <option data-capacity="85">Music &amp; Worship</option>
+                </select>
+              </label>
+              <div class="workshop-capacity"><span id="capacity-day-2" aria-live="polite"></span><span class="capacity-track" aria-hidden="true"><span></span></span></div>
+            </div>
+            <div class="workshop-field">
+              <label class="field" for="workshop-day-3">Day 3 <span aria-hidden="true">*</span>
+                <select id="workshop-day-3" name="workshopDay3" aria-describedby="capacity-day-3" required>
+                  <option value="" disabled>Choose a workshop</option>
+                  <option data-capacity="55">Living Your Faith</option>
+                  <option data-capacity="75" selected>Building Friendships</option>
+                  <option data-capacity="40">Creative Storytelling</option>
+                </select>
+              </label>
+              <div class="workshop-capacity"><span id="capacity-day-3" aria-live="polite"></span><span class="capacity-track" aria-hidden="true"><span></span></span></div>
+            </div>
           </div>
-          <p class="field-help"><span aria-hidden="true"></span> Workshop names are examples for this demo, not a confirmed programme.</p>
+          <p class="field-help"><span aria-hidden="true"></span> Workshop names and capacity percentages are fictional examples, not live availability.</p>
         </fieldset>
 
         <fieldset class="form-section" hidden>

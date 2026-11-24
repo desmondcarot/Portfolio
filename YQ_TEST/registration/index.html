@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f2">
+  <meta name="description" content="A visual registration form preview for the YouthQuake camp demo.">
+  <title>Camp registration | YouthQuake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#registration-form">Skip to registration form</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="YouthQuake registration home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.1l.1-8.2Z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">YOUTHQUAKE<span>.</span><small>CAMP REGISTRATION</small></span>
+    </a>
+    <div class="header-actions">
+      <span class="demo-label"><span aria-hidden="true"></span> DEMO PREVIEW</span>
+      <a class="back-link" href="../index.html">Back to admin demo <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main class="page-layout">
+    <aside class="story-panel" aria-labelledby="page-title">
+      <div class="story-topline"><span class="story-dot" aria-hidden="true"></span> YOUR CAMP MOMENT STARTS HERE</div>
+      <h1 id="page-title">Make room for<br>what moves you<span class="title-period">.</span></h1>
+      <p class="story-copy">A weekend to find your people, try something new and take your next step in faith.</p>
+
+      <div class="camp-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-spark spark-one"></div>
+        <div class="art-spark spark-two"></div>
+        <div class="art-card">
+          <span class="art-card-kicker">YOUTHQUAKE CAMP</span>
+          <span class="art-card-title">Come as<br>you are.</span>
+          <span class="art-card-footer"><span></span> MAKE IT YOURS</span>
+          <span class="art-burst"><svg viewBox="0 0 24 24" fill="none"><path d="M13.2 2.8 5.7 13h5.1l-.5 8.2L18.3 11h-5.1l.1-8.2Z" fill="currentColor"/></svg></span>
+        </div>
+        <div class="art-note note-top"><span class="note-icon note-lilac">01</span><span><strong>Find your people</strong><small>Good things grow together</small></span></div>
+        <div class="art-note note-bottom"><span class="note-icon note-orange">02</span><span><strong>Try something new</strong><small>Make space for discovery</small></span></div>
+      </div>
+
+      <div class="story-details">
+        <div><span class="detail-icon" aria-hidden="true">03</span><span><strong>Three days</strong><small>Room to explore and connect</small></span></div>
+        <div><span class="detail-icon detail-icon-orange" aria-hidden="true"></span><span><strong>Your own pace</strong><small>Choose the workshops that speak to you</small></span></div>
+      </div>
+      <p class="story-footnote">A sample experience for the YouthQuake admin demo.</p>
+    </aside>
+
+    <section class="form-column" aria-labelledby="form-title">
+      <div class="form-heading">
+        <div class="eyebrow"><span aria-hidden="true"></span> PARTICIPANT DETAILS</div>
+        <h2 id="form-title">Start your registration<span>.</span></h2>
+        <p>Complete four short steps to preview the camp registration experience.</p>
+      </div>
+
+      <div class="demo-notice" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Prototype only.</strong> Fictional sample details are pre-filled; change them to explore the form. Please do not enter real personal information. Nothing is saved or sent.</p>
+      </div>
+
+      <form id="registration-form" class="registration-form" novalidate>
+        <div class="step-overview">
+          <p id="step-progress-label" class="step-progress-label" aria-live="polite">Step 1 of 3 — About you</p>
+          <div id="step-progress" class="step-progress-track" role="progressbar" aria-label="Registration progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+            <span id="step-progress-fill"></span>
+          </div>
+          <ol class="step-list" aria-label="Registration steps">
+            <li class="is-current" aria-current="step"><span>1</span><span>About you</span></li>
+            <li><span>2</span><span>Workshop picks</span></li>
+            <li><span>3</span><span>Emergency contact</span></li>
+            <li><span>4</span><span>Payment</span></li>
+          </ol>
+        </div>
+
+        <fieldset class="form-section">
+          <legend><span class="section-number">01</span><span><strong>About you</strong><small>The basics to get started</small></span></legend>
+          <div class="field-grid">
+            <label class="field field-wide" for="full-name">Full name <span aria-hidden="true">*</span>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="e.g. Alex Carter" value="Alex Carter" required>
+            </label>
+            <label class="field" for="age">Age <span aria-hidden="true">*</span>
+              <input id="age" name="age" type="number" inputmode="numeric" placeholder="Your age" value="18" required>
+            </label>
+            <label class="field" for="church">Church or group
+              <input id="church" name="church" type="text" autocomplete="organization" placeholder="e.g. Church A" value="Example Youth Group">
+            </label>
+            <label class="field field-wide" for="shirt-size">T-shirt size <span aria-hidden="true">*</span>
+              <select id="shirt-size" name="shirtSize" required>
+                <option value="" disabled>Select a size</option>
+                <option value="S">Small (S)</option>
+                <option value="M" selected>Medium (M)</option>
+                <option value="L">Large (L)</option>
+                <option value="XL">Extra large (XL)</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section" hidden>
+          <legend><span class="section-number">02</span><span><strong>Workshop picks</strong><small>Choose one for each day</small></span></legend>
+          <div class="field-grid">
+            <label class="field" for="workshop-day-1">Day 1 <span aria-hidden="true">*</span>
+              <select id="workshop-day-1" name="workshopDay1" required>
+                <option value="" disabled>Choose a workshop</option>
+                <option selected>Worship &amp; Creative Arts</option>
+                <option>Leadership in Action</option>
+                <option>Faith &amp; Everyday Life</option>
+              </select>
+            </label>
+            <label class="field" for="workshop-day-2">Day 2 <span aria-hidden="true">*</span>
+              <select id="workshop-day-2" name="workshopDay2" required>
+                <option value="" disabled>Choose a workshop</option>
+                <option>Prayer &amp; Reflection</option>
+                <option selected>Serving Our Community</option>
+                <option>Music &amp; Worship</option>
+              </select>
+            </label>
+            <label class="field field-wide" for="workshop-day-3">Day 3 <span aria-hidden="true">*</span>
+              <select id="workshop-day-3" name="workshopDay3" required>
+                <option value="" disabled>Choose a workshop</option>
+                <option>Living Your Faith</option>
+                <option selected>Building Friendships</option>
+                <option>Creative Storytelling</option>
+              </select>
+            </label>
+          </div>
+          <p class="field-help"><span aria-hidden="true"></span> Workshop names are examples for this demo, not a confirmed programme.</p>
+        </fieldset>
+
+        <fieldset class="form-section" hidden>
+          <legend><span class="section-number">03</span><span><strong>Emergency contact</strong><small>Someone we can reach if needed</small></span></legend>
+          <div class="field-grid">
+            <label class="field" for="emergency-name">Contact name <span aria-hidden="true">*</span>
+              <input id="emergency-name" name="emergencyName" type="text" autocomplete="off" placeholder="e.g. Jordan Carter" value="Jordan Carter" required>
+            </label>
+            <label class="field" for="emergency-phone">Contact phone <span aria-hidden="true">*</span>
+              <input id="emergency-phone" name="emergencyPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="e.g. 555-0101" value="555-0101" required>
+            </label>
+            <label class="field field-wide" for="notes">Food or other notes <span class="optional">(optional)</span>
+              <textarea id="notes" name="notes" rows="3" placeholder="Anything you'd like the camp team to know?"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section payment-section" hidden>
+          <legend><span class="section-number">04</span><span><strong>Payment</strong><small>Choose a method to see the next steps</small></span></legend>
+          <p class="payment-intro">This is a demo only. The account details and QR below are fictional and cannot accept a payment.</p>
+
+          <fieldset class="payment-methods">
+            <legend>Choose a payment method <span class="payment-required">Required</span></legend>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="bank" required>
+                <span><strong>Bank transfer</strong><small>Get sample account details</small></span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="tng" required>
+                <span><strong>TNG eWallet</strong><small>View a sample DuitNow QR</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="payment-reference">
+            <div><span>DEMO PAYMENT REFERENCE</span><strong id="payment-reference">YQ-DEMO-000000</strong></div>
+            <div><span>DEMO AMOUNT · NOT PAYABLE</span><strong>RM 300.00</strong></div>
+          </div>
+
+          <section id="bank-instructions" class="payment-instructions" aria-labelledby="bank-title" aria-live="polite" hidden>
+            <div class="payment-instructions-heading">
+              <h3 id="bank-title">Bank transfer steps</h3>
+              <span class="sample-badge">SAMPLE ONLY</span>
+            </div>
+            <div class="bank-details">
+              <div><span>Bank</span><strong>YQ Demo Bank</strong></div>
+              <div><span>Account name</span><strong>YouthQuake Camp (Demo)</strong></div>
+              <div><span>Account number</span><strong>0000 0000 0000</strong></div>
+            </div>
+            <ol class="payment-steps">
+              <li>In a real registration, transfer the amount shown to the camp's official account.</li>
+              <li>Add your reference to the transfer details.</li>
+              <li>Save a screenshot of the successful transfer, then attach it below.</li>
+            </ol>
+          </section>
+
+          <section id="tng-instructions" class="payment-instructions" aria-labelledby="tng-title" aria-live="polite" hidden>
+            <div class="payment-instructions-heading">
+              <h3 id="tng-title">TNG eWallet · DuitNow QR</h3>
+              <span class="sample-badge">NOT SCANNABLE</span>
+            </div>
+            <div class="tng-demo">
+              <div class="fake-qr" role="img" aria-label="Fictional QR placeholder. It is not scannable and cannot accept payment.">
+                <svg viewBox="0 0 21 21" aria-hidden="true" shape-rendering="crispEdges">
+                  <rect width="21" height="21" fill="#fffdf6"/>
+                  <path d="M1 1h7v7H1zM13 1h7v7h-7zM1 13h7v7H1z" fill="#35160f"/>
+                  <path d="M3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3z" fill="#fffdf6"/>
+                  <path d="M4 4h1v1H4zM16 4h1v1h-1zM4 16h1v1H4zM10 1h1v2h-1zM9 5h2v1H9zM12 5h1v3h-1zM9 8h2v1H9zM10 10h2v2h-2zM13 10h1v1h-1zM16 10h2v1h-2zM8 11h1v2H8zM11 13h2v1h-2zM15 12h1v2h-1zM18 13h2v1h-2zM9 15h2v1H9zM12 16h1v2h-1zM15 16h2v1h-2zM9 18h1v2H9zM18 17h1v3h-1zM11 19h2v1h-2zM14 19h2v1h-2z" fill="#35160f"/>
+                </svg>
+                <span>DEMO</span>
+              </div>
+              <p>This placeholder is only for the preview. In a real checkout, use the official DuitNow QR supplied by the camp team.</p>
+            </div>
+            <ol class="payment-steps">
+              <li>Open TNG eWallet and scan the camp's official DuitNow QR in a real registration.</li>
+              <li>Check the amount and include your payment reference.</li>
+              <li>Save the payment receipt, then attach a screenshot below.</li>
+            </ol>
+          </section>
+
+          <div class="payment-upload">
+            <label class="field" for="payment-proof">Payment screenshot or receipt <span class="optional">(optional in this demo)</span>
+              <input id="payment-proof" class="payment-file" name="paymentProof" type="file" accept="image/*" aria-describedby="payment-upload-note">
+            </label>
+            <p id="payment-upload-note" class="upload-help">Choose an image to preview the receipt step. The file stays on this device and is never uploaded.</p>
+            <p id="payment-upload-status" class="upload-status" role="status" aria-live="polite"></p>
+          </div>
+        </fieldset>
+
+        <div class="step-actions">
+          <button id="back-button" class="back-button" type="button" disabled>Back</button>
+          <button id="continue-button" class="submit-button" type="button">Continue <span aria-hidden="true">→</span></button>
+          <button id="submit-button" class="submit-button" type="submit" hidden>Preview registration <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="form-disclaimer">Demo only · No information is stored or transmitted</p>
+      </form>
+
+      <section id="thank-you-card" class="thank-you-card" role="status" aria-live="polite" aria-labelledby="thank-you-title" tabindex="-1" hidden>
+        <span class="thank-you-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="thank-you-kicker">PREVIEW COMPLETE</p>
+        <h2 id="thank-you-title">Thanks, <span id="thank-you-name">friend</span>!</h2>
+        <p class="thank-you-copy">Your sample registration preview is complete. We hope it gave you a feel for the YouthQuake camp experience.</p>
+        <div class="thank-you-note"><strong>Just a demo</strong><span>Nothing was saved or sent.</span></div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer"><span>YOUTHQUAKE<span class="footer-dot">.</span> CAMP REGISTRATION</span><span>VISUAL DEMO · NOT AN OFFICIAL SIGN-UP</span></footer>
+</body>
+</html>

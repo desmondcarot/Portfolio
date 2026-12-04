@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="Explore the CD2 Christmas Party 2026 on one continuous, full-screen timeline.">
+  <title>CD2 Christmas 2026 | Timeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="timeline">
+    <h1 class="sr-only">CD2 Christmas Party 2026 timeline</h1>
+    <p id="chart-help" class="sr-only">Saturday, 5 December 2026, at Emmanuel Methodist Centre, EMC PJ. Scroll or swipe through time from 1:00 PM to 9:00 PM. The centered grey line marks the viewed time. A red line marks the actual time in Malaysia only on the event date and during the scheduled hours. Concurrent events are stacked above and below the line. Select an event for its photo, details, and people in charge. Dashed boxes are tentative or unrelated. Use arrow keys to move through time, Home for the beginning, and End for the end.</p>
+    <div id="time-viewport" class="time-viewport" tabindex="0" role="region" aria-label="Christmas party shared time line" aria-describedby="chart-help"><div id="time-canvas" class="time-canvas"><div id="actual-time-line" class="actual-time-line" role="img" aria-label="Actual current time" hidden></div></div></div>
+    <div class="timeline-cursor" aria-hidden="true"></div>
+    <aside class="timeline-clock" aria-label="Timeline time">
+      <span>TIMELINE TIME</span><time id="clock-time" datetime="2026-12-05T13:00:00+08:00">01:00PM</time>
+    </aside>
+    <section class="viewed-details" aria-labelledby="viewed-details-title"><h2 id="viewed-details-title">AT THIS MOMENT</h2><div id="viewed-events"></div></section>
+    <div id="print-schedule" class="print-schedule"></div>
+    <noscript><p class="no-script">Please enable JavaScript to view the timeline.</p></noscript>
+  </main>
+  <dialog id="activity-dialog" aria-labelledby="activity-title">
+    <button class="dialog-close" type="button" aria-label="Close activity details">&times;</button>
+    <div class="activity-photo" id="activity-photo" tabindex="0" role="region" aria-label="Activity photos; scroll horizontally for more"></div>
+    <div class="activity-detail"><p class="eyebrow" id="activity-phase"></p><h2 id="activity-title"></h2><p id="activity-time" class="activity-time"></p><div id="activity-owners" class="owners"></div><div id="activity-description"></div><h3 class="detail-subheading">Happening at the same time</h3><div id="concurrent-activities"></div><p class="photo-disclaimer"></p></div>
+  </dialog>
+</body>
+</html>

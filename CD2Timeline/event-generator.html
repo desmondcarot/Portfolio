@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <meta name="description" content="Create a timeline event object and copy its JSON.">
+  <title>Event JSON Generator | CD2 Christmas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="event-generator.css">
+  <script src="event-generator.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-header">
+      <a class="back-link" href="index.html">Back to the timeline</a>
+      <p class="eyebrow">TIMELINE TOOLKIT</p>
+      <h1>Build an event</h1>
+      <p class="intro">Fill in the details and get a ready-to-paste event object.</p>
+    </header>
+
+    <div class="workspace">
+      <form id="event-form" class="event-form">
+        <div class="form-heading">
+          <div>
+            <p class="step-label">01 / EVENT DETAILS</p>
+            <h2>What’s happening?</h2>
+          </div>
+          <span class="required-note">* Required</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field field-wide">
+            <label for="title">Event title <span aria-hidden="true">*</span></label>
+            <input id="title" name="title" type="text" maxlength="100" placeholder="e.g. Welcome & announcements" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="start-time">Starts <span aria-hidden="true">*</span></label>
+            <input id="start-time" name="start_time" type="time" min="13:00" max="21:00" value="13:00" required>
+          </div>
+          <div class="field">
+            <label for="end-time">Ends <span aria-hidden="true">*</span></label>
+            <input id="end-time" name="end_time" type="time" min="13:00" max="21:00" value="13:15" required>
+          </div>
+          <div class="field field-wide">
+            <label for="lane">Timeline position <span class="optional">(optional)</span></label>
+            <select id="lane" name="lane">
+              <option value="">Automatic</option>
+              <option value="0">Lane 0 — above the line</option>
+              <option value="1">Lane 1 — below the line</option>
+              <option value="2">Lane 2 — outer lane</option>
+              <option value="3">Lane 3 — outer lane</option>
+            </select>
+            <span class="field-hint">Leave automatic to let the timeline choose a free lane.</span>
+          </div>
+          <div class="field field-wide">
+            <label for="description">Description <span class="optional">(optional)</span></label>
+            <textarea id="description" name="description" rows="3" maxlength="500" placeholder="Add a short note about this event."></textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="pic">People in charge <span class="optional">(optional)</span></label>
+            <input id="pic" name="pic" type="text" placeholder="Separate names with commas" autocomplete="off">
+            <span class="field-hint">For example: Alex, Jamie</span>
+          </div>
+          <fieldset class="field field-wide photo-options">
+            <legend>Photos <span class="optional">(optional)</span></legend>
+            <p class="field-hint">Choose from the images already in the timeline’s assets folder.</p>
+            <div class="photo-list">
+              <label><input type="checkbox" name="photos" value="christmas"> Christmas</label>
+              <label><input type="checkbox" name="photos" value="drinks"> Drinks</label>
+              <label><input type="checkbox" name="photos" value="gifts"> Gifts</label>
+              <label><input type="checkbox" name="photos" value="music"> Music</label>
+              <label><input type="checkbox" name="photos" value="shopping"> Shopping</label>
+              <label><input type="checkbox" name="photos" value="table"> Table</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button class="primary-button" type="submit">Generate event JSON</button>
+      </form>
+
+      <section class="output-panel" aria-labelledby="output-title">
+        <div class="output-heading">
+          <div>
+            <p class="step-label">02 / YOUR OUTPUT</p>
+            <h2 id="output-title">Event JSON</h2>
+          </div>
+          <span class="format-tag">JSON</span>
+        </div>
+        <p class="output-hint">Copy this object into the <code>moments</code> list in <code>app.js</code>.</p>
+        <pre id="json-output" class="json-output" tabindex="0" aria-label="Generated event JSON">Your event object will appear here.</pre>
+        <div class="output-actions">
+          <button id="copy-button" class="copy-button" type="button" disabled>Copy JSON</button>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span>Times use 24-hour HH:MM format.</span>
+      <span>Schedule window: 1:00 PM – 9:00 PM.</span>
+    </footer>
+  </main>
+</body>
+</html>

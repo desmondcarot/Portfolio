@@ -50,6 +50,7 @@ const defaultPeople = () => people.map((person, index) => ({
   signature: false, phoneReceived: false, shirtGiven: false, packGiven: false,
   phoneDescription: "", phoneLocation: "", phoneCollectedAt: "", phoneReturnedAt: "",
   noPhone: false, shirtPending: false, followUp: false, followUpNote: "", checkedIn: false, ...person,
+  workshopCheckIns: ["", "", ""],
   workshops: [
     person.workshops,
     workshopOptions[1][Math.floor(index / 3) % 3],
@@ -114,7 +115,7 @@ function load() {
       const parsed = Array.isArray(stored) ? stored : stored.participants;
       if (!Array.isArray(stored)) {
         if (!Array.isArray(stored.activity) || stored.activity.some(entry =>
-          !entry || !["check-in", "checklist", "phone", "workspace"].includes(entry.type) ||
+          !entry || !["check-in", "checklist", "phone", "workshop", "workspace"].includes(entry.type) ||
           typeof entry.timestamp !== "string" || Number.isNaN(Date.parse(entry.timestamp)) ||
           typeof entry.personId !== "string" || typeof entry.description !== "string"
         )) throw new Error("Invalid activity data");
@@ -126,6 +127,8 @@ function load() {
         !["phoneDescription", "phoneLocation"].every(key => typeof person[key] === "string") ||
         !["noPhone", "shirtPending", "followUp"].every(key => person[key] === undefined || typeof person[key] === "boolean") ||
         !["followUpNote", "phoneCollectedAt", "phoneReturnedAt"].every(key => person[key] === undefined || typeof person[key] === "string") ||
+        !(person.workshopCheckIns === undefined || Array.isArray(person.workshopCheckIns) && person.workshopCheckIns.length === 3 &&
+          person.workshopCheckIns.every(value => typeof value === "string")) ||
         !(typeof person.workshops === "string" && person.workshops.trim() ||
           Array.isArray(person.workshops) && person.workshops.length === 3 &&
           person.workshops.every(choice => typeof choice === "string" && choice.trim()))
@@ -139,10 +142,11 @@ function load() {
         !["phoneDescription", "phoneLocation", "phoneCollectedAt", "phoneReturnedAt", "followUpNote"].every(key => typeof person[key] === "string") ||
         person.category === "Mentor" && (typeof person.devotion !== "string" || !Array.isArray(person.departments) || person.departments.some(department => !departments.includes(department)))
       ))) throw new Error("Invalid mentor or guest data");
-      const needsMigration = Array.isArray(stored) || savedStaff === undefined || parsed.length !== people.length || parsed.some(person => typeof person.workshops === "string" || person.noPhone === undefined);
+      const needsMigration = Array.isArray(stored) || savedStaff === undefined || parsed.length !== people.length || parsed.some(person => typeof person.workshops === "string" || person.noPhone === undefined || person.workshopCheckIns === undefined);
       participants = [
         ...parsed.map((person, index) => ({
           noPhone: false, shirtPending: false, followUp: false, followUpNote: "", phoneCollectedAt: "", phoneReturnedAt: "",
+          workshopCheckIns: ["", "", ""],
           ...person,
           name: defaults[index].name, church: defaults[index].church, emergency: defaults[index].emergency,
           workshops: typeof person.workshops === "string"
@@ -267,14 +271,158 @@ function renderWorkshops() {
   const day = Number($("workshop-day").value);
   const container = $("workshop-list");
   const open = new Set(Array.from(container.querySelectorAll("details[open]"), detail => detail.dataset.group));
-  const names = [...new Set([...workshopOptions[day], ...participants.map(person => person.workshops[day])])];
+  const names = workshopNames(day);
   container.innerHTML = names.map(name => {
     const members = participants.filter(person => person.workshops[day] === name);
     const checked = members.filter(person => person.checkedIn).length;
+    const attended = members.filter(person => person.workshopCheckIns[day]).length;
     return `<details class="panel group-card" data-group="${escapeHtml(name)}" ${open.has(name) ? "open" : ""}>
-      <summary><span class="group-icon purple"><i class="bi bi-calendar3"></i></span><span class="group-name"><strong>${escapeHtml(name)}</strong><small>${members.length} participants · ${checked} checked in</small></span><i class="bi bi-chevron-down group-chevron"></i></summary>
+      <summary><span class="group-icon purple"><i class="bi bi-calendar3"></i></span><span class="group-name"><strong>${escapeHtml(name)}</strong><small>${members.length} participants · ${checked} checked in to camp · ${attended} checked in to workshop</small></span><i class="bi bi-chevron-down group-chevron"></i></summary>
       <div class="table-wrap"><table class="data-table"><thead><tr><th>PARTICIPANT</th><th>CHURCH</th><th>STATUS</th><th></th></tr></thead><tbody>${members.length ? members.map(person => `<tr><td>${personCell(person)}</td><td>${escapeHtml(person.church)}</td><td>${status(person)}</td><td><button class="row-action open-person" data-id="${escapeHtml(person.id)}" aria-label="Open ${escapeHtml(person.name)} at check-in"><i class="bi bi-arrow-up-right"></i></button></td></tr>`).join("") : '<tr><td colspan="4" class="empty-state">No participants in this workshop.</td></tr>'}</tbody></table></div></details>`;
   }).join("");
+  renderWorkshopCheckIn();
+}
+
+function workshopNames(day) {
+  return [...new Set([...workshopOptions[day], ...participants.map(person => person.workshops[day])])];
+}
+
+function renderWorkshopCheckIn() {
+  const day = Number($("workshop-day").value);
+  const select = $("ws-checkin-workshop");
+  const names = workshopNames(day);
+  const workshop = names.includes(select.value) ? select.value : names[0];
+  select.innerHTML = names.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
+  select.value = workshop;
+  const members = participants.filter(person => person.workshops[day] === workshop);
+  const checked = members.filter(person => person.workshopCheckIns[day])
+    .sort((a, b) => b.workshopCheckIns[day].localeCompare(a.workshopCheckIns[day]));
+  const pending = members.filter(person => !person.workshopCheckIns[day]);
+  const percentage = members.length ? Math.round(checked.length / members.length * 100) : 0;
+  $("ws-progress-count").textContent = `${checked.length} of ${members.length}`;
+  $("ws-progress-bar").style.width = `${percentage}%`;
+  $("ws-checked-count").textContent = checked.length;
+  $("ws-pending-count").textContent = pending.length;
+  $("ws-checked-list").innerHTML = checked.length ? checked.map(person => `<li>${personCell(person)}<small class="ws-time">${escapeHtml(formatTime(person.workshopCheckIns[day]))}</small><button type="button" class="row-action ws-undo" data-id="${escapeHtml(person.id)}" aria-label="Undo workshop check-in for ${escapeHtml(person.name)}" title="Undo check-in"><i class="bi bi-arrow-counterclockwise"></i></button></li>`).join("") : '<li class="empty-state">No one has checked in yet.</li>';
+  $("ws-pending-list").innerHTML = pending.length ? pending.map(person => `<li>${personCell(person)}<button type="button" class="row-action ws-verify" data-id="${escapeHtml(person.id)}" aria-label="Check in ${escapeHtml(person.name)} without scanning" title="Check in without scanning"><i class="bi bi-box-arrow-in-right"></i></button></li>`).join("") : `<li class="empty-state">${members.length ? "Everyone has checked in." : "No participants in this workshop."}</li>`;
+}
+
+let wsScanner = null;
+let wsScanning = false;
+let wsLastScan = { code: "", at: 0 };
+let wsResultTimer;
+
+function showWorkshopResult(valid, title, detail, person) {
+  const overlay = $("ws-result");
+  overlay.classList.toggle("valid", valid);
+  overlay.classList.toggle("invalid", !valid);
+  $("ws-result-icon").className = `bi ${valid ? "bi-check-lg" : "bi-x-lg"}`;
+  $("ws-result-kicker").textContent = valid ? "VALID CHECK-IN" : "INVALID CHECK-IN";
+  $("ws-result-title").textContent = title;
+  $("ws-result-detail").textContent = detail;
+  $("ws-result-person").innerHTML = person ? personCell(person) : "";
+  overlay.hidden = false;
+  $("ws-result-next").focus();
+  clearTimeout(wsResultTimer);
+  if (valid) wsResultTimer = setTimeout(closeWorkshopResult, 3000);
+}
+
+function closeWorkshopResult() {
+  clearTimeout(wsResultTimer);
+  if ($("ws-result").hidden) return;
+  $("ws-result").hidden = true;
+  if (!wsScanning) $("ws-manual-code").focus();
+}
+
+function verifyWorkshopCode(raw) {
+  const day = Number($("workshop-day").value);
+  const workshop = $("ws-checkin-workshop").value;
+  const code = String(raw).trim().toUpperCase();
+  const shown = code.length > 40 ? `${code.slice(0, 40)}…` : code;
+  const person = participants.find(item => item.id === code);
+  if (!person) {
+    const other = findPerson(code);
+    showWorkshopResult(false, other ? "Not a participant" : "Code not recognised",
+      other ? `${other.name} is a ${other.category.toLowerCase()}. Workshop check-in is for participants only.` : `"${shown || "(empty)"}" does not match any registered participant.`, other);
+    return;
+  }
+  if (person.workshops[day] !== workshop) {
+    showWorkshopResult(false, "Wrong workshop", `${person.name} is registered for "${person.workshops[day]}" on Day ${day + 1}, not "${workshop}".`, person);
+    return;
+  }
+  if (person.workshopCheckIns[day]) {
+    showWorkshopResult(false, "Already checked in", `${person.name} already checked in to "${workshop}" at ${formatTime(person.workshopCheckIns[day])}.`, person);
+    return;
+  }
+  person.workshopCheckIns[day] = new Date().toISOString();
+  save([activityEntry("workshop", person, `Workshop check-in: ${workshop} (Day ${day + 1})`)]);
+  renderWorkshops();
+  renderActivity();
+  showWorkshopResult(true, person.name, `Checked in to "${workshop}" · Day ${day + 1}`, person);
+}
+
+function setScanStatus(message) {
+  $("ws-scan-status").textContent = message;
+}
+
+function updateScanToggle() {
+  $("ws-scan-toggle").innerHTML = wsScanning ? '<i class="bi bi-camera-video-off"></i> Stop scanning' : '<i class="bi bi-camera"></i> Start scanning';
+  $("ws-scan-toggle").className = wsScanning ? "btn-secondary-custom" : "btn-primary-custom";
+  $("ws-reader-placeholder").hidden = wsScanning;
+}
+
+function onWorkshopScan(text) {
+  const now = Date.now();
+  // A code stays in frame for many callbacks; only accept it again after it has been out of view briefly.
+  const repeat = text === wsLastScan.code && now - wsLastScan.at < 2500;
+  wsLastScan = { code: text, at: now };
+  if (repeat || !$("ws-result").hidden) return;
+  verifyWorkshopCode(text);
+}
+
+async function startScanner() {
+  if (typeof Html5Qrcode === "undefined") {
+    setScanStatus("The scanner could not load. Check your internet connection, or enter IDs manually.");
+    return;
+  }
+  $("ws-scan-toggle").disabled = true;
+  setScanStatus("Starting camera…");
+  try {
+    wsScanner = wsScanner || new Html5Qrcode("ws-reader");
+    await wsScanner.start({ facingMode: "environment" }, {
+      fps: 10,
+      qrbox: (width, height) => {
+        const size = Math.max(120, Math.floor(Math.min(width, height) * 0.7));
+        return { width: size, height: size };
+      }
+    }, onWorkshopScan, () => {});
+    if (location.hash !== "#workshops" || $("app-shell").hidden) {
+      // Staff left the page while the camera permission prompt was open.
+      await wsScanner.stop();
+      setScanStatus("");
+      return;
+    }
+    wsScanning = true;
+    setScanStatus("Point the camera at a participant's QR code.");
+  } catch (error) {
+    console.error("Could not start camera:", error);
+    setScanStatus("Camera unavailable. Allow camera access (the page must be served from localhost or HTTPS), or enter IDs manually.");
+  } finally {
+    $("ws-scan-toggle").disabled = false;
+    updateScanToggle();
+  }
+}
+
+async function stopScanner() {
+  if (!wsScanning) return;
+  wsScanning = false;
+  updateScanToggle();
+  setScanStatus("");
+  try {
+    await wsScanner.stop();
+  } catch (error) {
+    console.error("Could not stop camera:", error);
+  }
 }
 
 function renderPhones() {
@@ -343,7 +491,7 @@ function renderAll() {
 }
 
 function showPage() {
-  const pages = ["dashboard", "check-in", "participants", "staff", "devotion-groups", "team-groups", "workshops", "phone-returns", "activity", "reports"];
+  const pages = ["dashboard", "check-in", "participants", "staff", "devotion-groups", "team-groups", "workshops", "phone-returns", "finance", "activity", "reports"];
   const current = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "dashboard";
   document.querySelectorAll(".page").forEach(page => { page.hidden = page.id !== current; });
   document.querySelectorAll("[data-page]").forEach(link => {
@@ -352,7 +500,7 @@ function showPage() {
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  $("breadcrumb").textContent = { dashboard: "Overview", "check-in": "Check-in desk", participants: "Participants", staff: "Mentors & guests", "devotion-groups": "Devotion groups", "team-groups": "Team-building groups", workshops: "Workshops", "phone-returns": "Phone returns", activity: "Activity log", reports: "Reports" }[current];
+  $("breadcrumb").textContent = { dashboard: "Overview", "check-in": "Check-in desk", participants: "Participants", staff: "Mentors & guests", "devotion-groups": "Devotion groups", "team-groups": "Team-building groups", workshops: "Workshops", "phone-returns": "Phone returns", finance: "Finance", activity: "Activity log", reports: "Reports" }[current];
 }
 
 function openPerson(id) {
@@ -406,6 +554,21 @@ document.addEventListener("click", event => {
     const saved = save([activityEntry("phone", person, person.phoneReturnedAt ? "Phone returned" : "Phone return undone")]);
     renderAll();
     if (saved) notify(person.phoneReturnedAt ? `Phone return recorded for ${person.name}.` : `Phone return undone for ${person.name}.`);
+  }
+  const wsVerify = event.target.closest(".ws-verify");
+  if (wsVerify) verifyWorkshopCode(wsVerify.dataset.id);
+  const wsUndo = event.target.closest(".ws-undo");
+  if (wsUndo) {
+    const person = participants.find(item => item.id === wsUndo.dataset.id);
+    const day = Number($("workshop-day").value);
+    if (!person || !person.workshopCheckIns[day]) return;
+    const workshop = person.workshops[day];
+    if (!confirm(`Undo the workshop check-in for ${person.name}?`)) return;
+    person.workshopCheckIns[day] = "";
+    const saved = save([activityEntry("workshop", person, `Workshop check-in undone: ${workshop} (Day ${day + 1})`)]);
+    renderWorkshops();
+    renderActivity();
+    if (saved) notify(`Workshop check-in undone for ${person.name}.`);
   }
   if (event.target.closest("#complete-checkin")) {
     const person = findPerson(selectedId);
@@ -512,22 +675,43 @@ $("staff-search").addEventListener("input", renderStaff);
 $("staff-category").addEventListener("change", renderStaff);
 $("staff-status").addEventListener("change", renderStaff);
 $("workshop-day").addEventListener("change", renderWorkshops);
+$("ws-checkin-workshop").addEventListener("change", renderWorkshopCheckIn);
+$("ws-scan-toggle").addEventListener("click", () => wsScanning ? stopScanner() : startScanner());
+$("ws-manual-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const code = $("ws-manual-code").value;
+  if (!code.trim()) return;
+  $("ws-manual-code").value = "";
+  verifyWorkshopCode(code);
+});
+$("ws-result-next").addEventListener("click", closeWorkshopResult);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeWorkshopResult();
+});
 $("phone-search").addEventListener("input", renderPhones);
 $("phone-filter").addEventListener("change", renderPhones);
 $("activity-search").addEventListener("input", renderActivity);
 $("activity-filter").addEventListener("change", renderActivity);
 $("reset-demo").addEventListener("click", () => {
-  if (!confirm("Reset all demo check-in changes to the original sample data?")) return;
+  if (!confirm("Reset demo check-in and finance changes to the original sample data?")) return;
+  try {
+    window.YouthquakeFinanceStore.write(window.YouthquakeFinanceStore.initialData());
+  } catch (error) {
+    console.error("Could not reset finance demo data:", error);
+    notify("Demo could not be reset. Check browser storage.");
+    return;
+  }
   participants = defaultPeople();
   staff = defaultStaff();
   selectedId = null;
   const saved = save([activityEntry("workspace", null, "Demo data reset")]);
   renderAll();
+  window.dispatchEvent(new Event("finance-refresh"));
   if (saved) notify("Demo data has been reset.");
 });
 $("export-participants").addEventListener("click", () => downloadCsv("youthquake-participants.csv",
-  ["ID", "Name", "Age", "Church", "Gender", "Shirt size", "Workshop day 1", "Workshop day 2", "Workshop day 3", "Devotion group", "Team building group", "Remarks", "Emergency contact", "Status", "Needs attention", "Phone received", "No phone", "Shirt given", "Shirt pending", "Pack given", "Follow-up needed", "Follow-up details"],
-  participants.map(p => [p.id, p.name, p.age, p.church, p.gender, p.shirt, ...p.workshops, p.devotion, p.team, p.remarks, p.emergency, p.checkedIn ? "Checked in" : "Yet to arrive", needsAttention(p) ? "Yes" : "No", p.phoneReceived ? "Yes" : "No", p.noPhone ? "Yes" : "No", p.shirtGiven ? "Yes" : "No", p.shirtPending ? "Yes" : "No", p.packGiven ? "Yes" : "No", p.followUp ? "Yes" : "No", p.followUpNote])));
+  ["ID", "Name", "Age", "Church", "Gender", "Shirt size", "Workshop day 1", "Workshop day 2", "Workshop day 3", "Workshop day 1 check-in", "Workshop day 2 check-in", "Workshop day 3 check-in", "Devotion group", "Team building group", "Remarks", "Emergency contact", "Status", "Needs attention", "Phone received", "No phone", "Shirt given", "Shirt pending", "Pack given", "Follow-up needed", "Follow-up details"],
+  participants.map(p => [p.id, p.name, p.age, p.church, p.gender, p.shirt, ...p.workshops, ...p.workshopCheckIns.map(value => value || "Not checked in"), p.devotion, p.team, p.remarks, p.emergency, p.checkedIn ? "Checked in" : "Yet to arrive", needsAttention(p) ? "Yes" : "No", p.phoneReceived ? "Yes" : "No", p.noPhone ? "Yes" : "No", p.shirtGiven ? "Yes" : "No", p.shirtPending ? "Yes" : "No", p.packGiven ? "Yes" : "No", p.followUp ? "Yes" : "No", p.followUpNote])));
 $("export-phones").addEventListener("click", () => downloadCsv("youthquake-phone-custody.csv",
   ["ID", "Name", "Phone description", "Storage location", "Collected at", "Phone status", "Returned at", "Check-in status", "Category"],
   allPeople().filter(p => p.phoneReceived).map(p => [p.id, p.name, p.phoneDescription, p.phoneLocation, p.phoneCollectedAt || "Not recorded", p.phoneReturnedAt ? "Returned" : "In custody", p.phoneReturnedAt, p.checkedIn ? "Checked in" : "Yet to arrive", categoryOf(p)])));
@@ -537,7 +721,10 @@ $("export-mentors").addEventListener("click", () => downloadCsv("youthquake-ment
 $("export-guests").addEventListener("click", () => downloadCsv("youthquake-guests.csv",
   ["ID", "Name", "Category", "Church", "Status", "Needs attention"],
   staff.filter(p => p.category !== "Mentor").map(p => [p.id, p.name, p.category, p.church, p.checkedIn ? "Checked in" : "Yet to arrive", needsAttention(p) ? "Yes" : "No"])));
-window.addEventListener("hashchange", showPage);
+window.addEventListener("hashchange", () => {
+  showPage();
+  if (location.hash !== "#workshops") stopScanner();
+});
 
 $("login-form").addEventListener("submit", event => {
   event.preventDefault();
@@ -553,6 +740,8 @@ $("login-form").addEventListener("submit", event => {
 });
 
 $("sign-out").addEventListener("click", () => {
+  stopScanner();
+  closeWorkshopResult();
   $("app-shell").hidden = true;
   $("login-page").hidden = false;
   $("login-form").reset();

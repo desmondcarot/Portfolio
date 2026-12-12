@@ -15,7 +15,9 @@ This prototype demonstrates a browser-based workflow for managing registration a
 - Mentor, speaker and observer check-in; editable mentor group and department assignments.
 - Check-in checklist and status overview.
 - Devotion group, team-building group and workshop directories.
+- Workshop check-in by QR scan or participant ID, with valid/invalid result screens and checked-in / not-checked-in lists.
 - Phone custody and return tracking.
 - CSV reports and a local activity log.
+- Finance demo for payment review, follow-up, and expense claim approval, with illustrative income, outstanding payments, approved expenses and net figures. Registration previews contribute payment records but do not add check-in participants; receipt images are not stored.
 
 This is a front-end demonstration, not a production registration system. It does not authenticate staff, synchronize devices or provide secure storage. Do not enter real participant information.

@@ -67,6 +67,8 @@ function renderWorkshopCapacity(field) {
 
 function validateCurrentStep() {
   const controls = sections[currentStep].querySelectorAll("input, select, textarea");
+  const name = document.getElementById("full-name");
+  name.setCustomValidity(name.value.trim() ? "" : "Enter a name using fictional details.");
   const invalidControl = Array.from(controls).find(control => !control.checkValidity());
 
   if (invalidControl) {
@@ -115,6 +117,28 @@ form.addEventListener("submit", event => {
   }
   if (!validateCurrentStep()) return;
 
+  try {
+    const data = window.YouthquakeFinanceStore.read();
+    let id = paymentReference.textContent;
+    while (data.payments.some(payment => payment.id === id)) {
+      id = `YQ-DEMO-${Math.floor(100000 + Math.random() * 900000)}`;
+    }
+    paymentReference.textContent = id;
+    data.payments.push({
+      id,
+      name: document.getElementById("full-name").value.trim(),
+      amount: 30000,
+      method: paymentMethods.find(method => method.checked).value === "bank" ? "Bank transfer" : "TNG eWallet",
+      receipt: paymentProof.files.length > 0,
+      status: "pending",
+      note: ""
+    });
+    window.YouthquakeFinanceStore.write(data);
+  } catch (error) {
+    console.error("Could not save registration payment preview:", error);
+    document.getElementById("registration-error").hidden = false;
+    return;
+  }
   thankYouName.textContent = document.getElementById("full-name").value.trim().split(/\s+/)[0] || "friend";
   form.hidden = true;
   thankYouCard.hidden = false;

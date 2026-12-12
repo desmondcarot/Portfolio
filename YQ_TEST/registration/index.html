@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-light-color="#faf9f2" data-dark-color="#17110f">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f2">
   <meta name="description" content="A visual registration form preview for the YouthQuake camp demo.">
   <title>Camp registration | YouthQuake</title>
+  <script src="../theme.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="styles.css" rel="stylesheet">
+  <script src="../finance-store.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -23,6 +25,11 @@
     </a>
     <div class="header-actions">
       <span class="demo-label"><span aria-hidden="true"></span> DEMO PREVIEW</span>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Dark theme</span>
+      </button>
       <a class="back-link" href="../index.html">Back to admin demo <span aria-hidden="true">→</span></a>
     </div>
   </header>
@@ -64,7 +71,7 @@
 
       <div class="demo-notice" role="note">
         <span class="notice-icon" aria-hidden="true">i</span>
-        <p><strong>Prototype only.</strong> Fictional sample details are pre-filled; change them to explore the form. Please do not enter real personal information. Nothing is saved or sent.</p>
+        <p><strong>Prototype only.</strong> Use fictional details only. The name and payment preview are saved in this browser for the finance demo; nothing is sent.</p>
       </div>
 
       <form id="registration-form" class="registration-form" novalidate>
@@ -228,7 +235,7 @@
             <label class="field" for="payment-proof">Payment screenshot or receipt <span class="optional">(optional in this demo)</span>
               <input id="payment-proof" class="payment-file" name="paymentProof" type="file" accept="image/*" aria-describedby="payment-upload-note">
             </label>
-            <p id="payment-upload-note" class="upload-help">Choose an image to preview the receipt step. The file stays on this device and is never uploaded.</p>
+            <p id="payment-upload-note" class="upload-help">Choose a fictional image to simulate a receipt. Only the fact that a file was selected is saved; the image is not saved or uploaded.</p>
             <p id="payment-upload-status" class="upload-status" role="status" aria-live="polite"></p>
           </div>
         </fieldset>
@@ -238,7 +245,8 @@
           <button id="continue-button" class="submit-button" type="button">Continue <span aria-hidden="true">→</span></button>
           <button id="submit-button" class="submit-button" type="submit" hidden>Preview registration <span aria-hidden="true">→</span></button>
         </div>
-        <p class="form-disclaimer">Demo only · No information is stored or transmitted</p>
+        <p class="form-disclaimer">Demo only · Payment preview stored in this browser · Nothing transmitted</p>
+        <p id="registration-error" role="alert" hidden>Could not save the demo payment in this browser. Please check browser storage and try again.</p>
       </form>
 
       <section id="thank-you-card" class="thank-you-card" role="status" aria-live="polite" aria-labelledby="thank-you-title" tabindex="-1" hidden>
@@ -248,7 +256,7 @@
         <p class="thank-you-kicker">PREVIEW COMPLETE</p>
         <h2 id="thank-you-title">Thanks, <span id="thank-you-name">friend</span>!</h2>
         <p class="thank-you-copy">Your sample registration preview is complete. We hope it gave you a feel for the YouthQuake camp experience.</p>
-        <div class="thank-you-note"><strong>Just a demo</strong><span>Nothing was saved or sent.</span></div>
+        <div class="thank-you-note"><strong>Just a demo</strong><span>Your name and payment preview were saved in this browser for finance review. No receipt image or other registration details were saved or sent.</span></div>
       </section>
     </section>
   </main>
